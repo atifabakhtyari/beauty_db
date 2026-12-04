@@ -29,10 +29,21 @@ public class ProviderService {
     @Column(name = "is_active", nullable = false)
     private boolean isActive = true;
 
+    @Column(name = "description")
+    private String description;
+
+    @Column(name = "image_url", length = 500)
+    private String imageUrl;
+
     // ارتباط با دسته‌بندی خدمت
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "category_id")
     private ServiceCategory category;
+
+    // گروه مخاطب خدمت؛ null یعنی خدمت عمومی (بدون محدودیت مخاطب).
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "audience_id")
+    private ServiceAudience audience;
 
     public Long getServiceId() {
         return serviceId;
@@ -84,5 +95,21 @@ public class ProviderService {
 
     public void setCategory(ServiceCategory category) {
         this.category = category;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public String getImageUrl() {
+        return imageUrl;
+    }
+
+    public ServiceAudience getAudience() {
+        return audience;
+    }
+
+    public void setAudience(ServiceAudience audience) {
+        this.audience = audience;
     }
 }

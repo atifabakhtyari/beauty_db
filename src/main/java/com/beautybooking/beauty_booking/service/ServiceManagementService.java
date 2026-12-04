@@ -435,7 +435,12 @@ public class ServiceManagementService {
     @Transactional(readOnly = true)
     public ServiceCategoryListResponse getServiceCategories() {
 
-        getCurrentProvider();
+        // دسته‌بندی‌ها داده مرجع سراسری هستند؛ مدیر برای مشاهده آن‌ها
+        // نیازی به پروفایل ارائه‌دهنده ندارد. برای ارائه‌دهنده، بررسی
+        // وجود و فعال بودن پروفایل مانند قبل انجام می‌شود.
+        if (!isCurrentUserAdmin()) {
+            getCurrentProvider();
+        }
 
         List<ServiceCategoryResponse> items =
                 categoryRepository.findTop200ByOrderByNameAsc()
@@ -447,6 +452,18 @@ public class ServiceManagementService {
                         .toList();
 
         return new ServiceCategoryListResponse(items);
+    }
+
+    // بررسی نقش مدیر از روی احراز هویت فعلی
+    private boolean isCurrentUserAdmin() {
+
+        Authentication authentication =
+                SecurityContextHolder.getContext().getAuthentication();
+
+        return authentication != null
+                && authentication.getAuthorities().stream()
+                        .anyMatch(authority ->
+                                "ROLE_ADMIN".equals(authority.getAuthority()));
     }
 
     // 7. ایجاد دسته‌بندی خدمات

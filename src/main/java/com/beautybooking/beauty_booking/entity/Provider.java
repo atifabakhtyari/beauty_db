@@ -31,6 +31,11 @@ public class Provider {
     @Column(name = "city", nullable = false, length = 100)
     private String city;
 
+    // لینک ساختاریافته به شهر مرجع؛ برای سازگاری با داده‌های قدیمی
+    // می‌تواند خالی باشد و جست‌وجو از متن city هم استفاده می‌کند.
+    @Column(name = "city_id")
+    private Long cityId;
+
     @Column(name = "neighborhood", nullable = false, length = 100)
     private String neighborhood;
 
@@ -99,6 +104,14 @@ public class Provider {
 
     public void setCity(String city) {
         this.city = city;
+    }
+
+    public Long getCityId() {
+        return cityId;
+    }
+
+    public void setCityId(Long cityId) {
+        this.cityId = cityId;
     }
 
     public String getNeighborhood() {

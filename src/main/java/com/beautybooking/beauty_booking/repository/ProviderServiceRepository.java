@@ -26,6 +26,16 @@ public interface ProviderServiceRepository
             Long providerId
     );
 
+    // جزئیات یک خدمت برای مشتری (دسته‌بندی و مخاطب یک‌جا بارگذاری می‌شوند)
+    @EntityGraph(attributePaths = {"category", "audience"})
+    Optional<ProviderService> findByServiceId(Long serviceId);
+
+    // بارگذاری گروهی خدمات با دسته‌بندی و مخاطب (بدون N+1)
+    @EntityGraph(attributePaths = {"category", "audience"})
+    List<ProviderService> findAllByServiceIdIn(
+            java.util.Collection<Long> serviceIds
+    );
+
     // بررسی وجود خدمت با نام مشخص برای یک ارائه‌دهنده
     boolean existsByProviderIdAndServiceNameIgnoreCase(
             Long providerId,

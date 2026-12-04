@@ -143,6 +143,22 @@ public class SecurityConfig {
                                 "/api/public/provider-images/**"
                         ).permitAll()
 
+                        // داشبورد و کاتالوگ مشتری و داده‌های مرجع
+                        // این قواعد پیش از قواعد عمومی نقش‌ها بررسی می‌شوند.
+                        .requestMatchers("/api/v1/customer/**")
+                        .hasRole("CUSTOMER")
+
+                        .requestMatchers("/api/v1/bookings/**")
+                        .hasRole("CUSTOMER")
+
+                        .requestMatchers(
+                                HttpMethod.POST,
+                                "/api/v1/providers/*/availability"
+                        ).hasRole("CUSTOMER")
+
+                        .requestMatchers("/api/v1/reference/**")
+                        .hasRole("CUSTOMER")
+
                         // مسیرهای مخصوص نقش‌ها
                         .requestMatchers("/api/admin/**")
                         .hasRole("ADMIN")
@@ -150,6 +166,16 @@ public class SecurityConfig {
                         // ایجاد دسته‌بندی خدمات، داده مرجع سراسری است و
                         // فقط مدیر می‌تواند آن را تغییر دهد. این قاعده باید
                         // پیش از قاعده کلی /api/v1/provider/** بررسی شود.
+                        // مشاهده فهرست دسته‌بندی‌های خدمات برای مدیر و
+                        // ارائه‌دهنده مجاز است. این قاعده باید پیش از قاعده
+                        // کلی /api/v1/provider/** بررسی شود.
+                        .requestMatchers(
+                                HttpMethod.GET,
+                                "/api/v1/provider/service-categories"
+                        ).hasAnyRole("PROVIDER", "ADMIN")
+
+                        // ایجاد دسته‌بندی خدمات، داده مرجع سراسری است و
+                        // فقط مدیر می‌تواند آن را تغییر دهد.
                         .requestMatchers(
                                 HttpMethod.POST,
                                 "/api/v1/provider/service-categories"

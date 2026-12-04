@@ -36,8 +36,10 @@ public class ProviderServiceCategoryController {
     }
 
     // دریافت فهرست دسته‌بندی‌های خدمات
+    // دسته‌بندی‌ها داده مرجع سراسری هستند و هم مدیر و هم ارائه‌دهنده
+    // باید بتوانند آن‌ها را ببینند.
     @GetMapping
-    @PreAuthorize("hasRole('PROVIDER')")
+    @PreAuthorize("hasAnyRole('PROVIDER', 'ADMIN')")
     public ResponseEntity<ServiceCategoryListResponse> getServiceCategories() {
 
         ServiceCategoryListResponse response =
